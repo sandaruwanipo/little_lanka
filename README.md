@@ -1,13 +1,9 @@
-# Little Lanka World Studio 0.2
+# Little Lanka V0.3 — Living Sri Lanka
 
-1. Back up your working V0.1 repository (or create a separate branch).
-2. Extract this ZIP. Upload all five website files directly into the root of `little_lanka` (not inside another folder). Commit changes.
-3. GitHub Settings > Pages > Deploy from a branch > main > / (root) > Save.
-4. Open your GitHub Pages URL and hard refresh (Ctrl+F5).
-5. The bundled Kurunegala dataset loads first. Click Generate world for automatic OSM retrieval; Refresh data bypasses the seven-day browser cache. Coordinates default to 7.484, 80.365 and 500 m square. Imported files use the selected centre and size. Internet required for Three.js and live retrieval.
+Back up your V0.2 repository using Code > Download ZIP. Extract this ZIP and upload all six files directly to the existing repository root, replacing old versions. Commit to main. Wait for Pages deployment under Actions, then open your site and press Ctrl+F5. No new Pages configuration is required.
 
-Controls: drag rotate, scroll zoom, right-drag pan, click building for metadata. Toggle trees, traffic, labels and day/night. Change quality and regenerate. Local testing: run `python -m http.server 8000` from this folder, then visit http://localhost:8000.
+Default: Kurunegala, 500 m square, High. Choose on map opens an OSM map with town presets; click to position the square and generate. Coordinate entry, refresh, seven-day browser cache, bundled data and GeoJSON import remain available. 2 km is experimental; use 500 m first. Save world downloads a JSON snapshot of data, settings, lighting and camera; Reload world imports it. Full screen hides controls; Exit exploration restores them. Pedestrians, traffic, trees and labels have toggles.
 
-Limitations: flat terrain, estimated architecture, generic vegetation and street furniture, traffic loops along individual road segments (not live or routed traffic). Public Overpass can time out; use bundled data or import. The original dataset covers only part of Kurunegala. Live retrieval supports OSM ways and tree nodes, not multipolygon relations. No claim of survey accuracy. High mode can be demanding on mobile. JavaScript syntax checked, live browser rendering and API access not tested in the creation environment.
+Architecture is procedural: tiled roof bands on suitable convex buildings, generic verandas and tagged shopfronts, tropical palms, stylized buses and tuk-tuks, simulated left-side vehicles and pedestrians. Traffic and pedestrians loop individual segments, not a routed or collision-aware simulation. Buildings and vegetation are illustrative, terrain flat. Larger areas may be slow and bundled data only covers the original area. Instancing batches repeated static geometry; quality adjusts render resolution and shadows. Internet required for CDN libraries, map tiles and live data. Public Overpass and tile services may fail or rate limit; use bundled/import fallback. OSM attribution must remain visible; data subject to ODbL. Do not bulk download public map tiles.
 
-Data: original user-supplied OpenStreetMap GeoJSON; OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright . Retain attribution and comply with applicable ODbL obligations when redistributing derived databases. Three.js loaded from jsDelivr, MIT license. No Google imagery used.
+Testing: JS syntax checked; browser/WebGL, map and API connectivity not verified here. Test bundled data first, then map generation, save/reload, fullscreen and toggles. No Blender required.
