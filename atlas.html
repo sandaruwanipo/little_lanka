@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Little Lanka Atlas</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>:root{--bg:#fffdf3;--fg:#213c36;--ac:#236b53;--bd:#dce4d8}:root[data-theme=dark]{--bg:#16221f;--fg:#e6efe8;--ac:#5fc6a0;--bd:#2c3d38}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;background:var(--bg);color:var(--fg);display:flex;height:100dvh}#side{width:320px;max-width:42vw;overflow:auto;padding:14px;border-right:1px solid var(--bd)}#map{flex:1}
+h1{font-size:20px;margin:0 0 4px}small,.m{color:#6b8279;font-size:12px}input,button,select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);width:100%;margin:3px 0}button{cursor:pointer;width:auto;margin-right:4px}button.on,.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+label.l{display:flex;gap:6px;align-items:center;margin:4px 0}label.l input{width:auto}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}#res button{display:block;width:100%;text-align:left;margin:2px 0}.card{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0}
+@media(max-width:700px){body{flex-direction:column-reverse}#side{width:100%;max-width:none;height:46vh}#map{height:54vh}}</style></head><body>
+<aside id="side"><h1>Little Lanka Atlas</h1><small>Bundled Kurunegala data · offline-friendly</small>
+<div class="card"><input id="q" placeholder="Search name, amenity, shop…"><div id="res"></div></div>
+<div class="card"><b>Layers</b><div id="layers"></div><label class="l"><input type="checkbox" id="heat"> Building density heat-grid</label></div>
+<div class="card"><b>Tools</b><br><button id="measure">📏 Measure</button><button id="clear">Clear</button><button id="gpx" disabled>GPX</button>
+<p class="m" id="mout">Click Measure, then tap points on the map.</p>
+<label>Nearby radius: <b id="rv">300 m</b><input id="rad" type="range" min="100" max="1500" step="50" value="300"></label><p class="m">Right-click / long-press the map to list places within the radius.</p><div id="near" class="m"></div></div>
+<div class="card"><b>Area statistics</b><div id="stats" class="m"></div></div>
+<button id="theme">🌙 Theme</button><button id="share">🔗 Copy link</button><button id="exp">⬇ GeoJSON</button><p class="m"><a href="index.html">← 3D World</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Not for navigation</p></aside><div id="map"></div>
+<script type="module" src="atlas.js"></script></body></html>

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import * as A from './atlas-core.mjs';import fs from 'node:fs';
+assert.ok(Math.abs(A.haversine([80,7],[80,8])-111195)<300);
+assert.equal(A.kind({shop:'bakery'}),'Commercial');assert.equal(A.kind({highway:'path'}),'Road');assert.equal(A.kind({building:'house'}),'Residential');
+const sq=[[80,7],[80.001,7],[80.001,7.001],[80,7.001],[80,7]];assert.ok(Math.abs(A.ringArea(sq)-12300)<400);
+assert.equal(A.fmtDist(450),'450 m');assert.equal(A.fmtDist(1500),'1.50 km');assert.equal(Math.round(A.walkMinutes(400)),5);
+assert.deepEqual(A.decodeHash(A.encodeHash([80.365,7.484],16)),{lat:7.484,lon:80.365,zoom:16});assert.equal(A.decodeHash('#bad'),null);
+assert.ok(A.toGPX([[80,7],[80.1,7.1]]).includes('<trkpt lat="7.000000"'));
+const g=JSON.parse(fs.readFileSync('kurunegala.geojson'));const s=A.stats(g.features);assert.ok(s.buildings>400&&s.roadMeters>1000&&s.footprint>1e4);
+assert.ok(A.nearby(g.features,[80.365,7.484],300).length>0);assert.ok(A.search([{properties:{name:'Clock Tower'},geometry:{}}],'clock').length===1);
+console.log('atlas assertions passed');
