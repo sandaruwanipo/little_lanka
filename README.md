@@ -13,3 +13,11 @@ Driving is free steering, not a road-constrained traffic simulator; building foo
 
 ## V0.5.1 Explorer Pro
 Back up the repository, extract this ZIP and upload all files to the root of main. Wait for Pages and hard refresh. Classic / Kurunegala / 500 m remain defaults. Choose Walk, Drive or Drone; keyboard focus moves to canvas. Vehicle selector offers five procedural models. Drag independently of steering in Drive. Mini-map caches static geometry; click to teleport. Render scale and downloadable diagnostics are in Explorer Pro. Terrain Lab is unchanged. Test each mode, including touch, before relying on it. Run `node explore-test.mjs` and `node lab-test.mjs` locally. Collision remains footprint-based; no road-constrained physics. Drone may intersect tall buildings. 
+
+## V0.5.2 Map & Rendering Recovery
+- Startup uses bundled Kurunegala data (Classic, 500 m); Generate still requests live data.
+- Explorer loads independently; initialization or update errors no longer stop Classic rendering.
+- Geographic map panel is above the Explorer HUD; town selection remains usable without Leaflet or tiles.
+- Mini-map cache refreshes when geometry changes; cache-busting URLs updated.
+- Upload all files at repository root, commit main, wait for Pages, Ctrl+F5. Test bundled startup, geographic map, mini-map and live generation separately.
+- Node syntax and 20 core assertions passed. Live browser rendering and remote map tiles not verified. Bundled data is partial and external Three.js is still required.
